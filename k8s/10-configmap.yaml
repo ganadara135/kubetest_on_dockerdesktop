@@ -1,0 +1,62 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kube-web-content
+  namespace: kube-web
+data:
+  index.html: |
+    <!doctype html>
+    <html lang="ko">
+      <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Windows 10 + WSL2 Kubernetes Practice</title>
+        <style>
+          body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            color: #111827;
+          }
+          main {
+            max-width: 760px;
+            margin: 72px auto;
+            padding: 32px;
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 8px 28px rgba(0,0,0,.08);
+          }
+          h1 { margin-top: 0; }
+          .ok {
+            margin-top: 22px;
+            padding: 16px;
+            border-radius: 10px;
+            background: #ecfdf5;
+          }
+          code {
+            background: #eef2f7;
+            padding: 2px 6px;
+            border-radius: 4px;
+          }
+        </style>
+      </head>
+      <body>
+        <main>
+          <h1>kcod enjoyes Kubernetes</h1>
+          <h1>Windows 10 Pro + WSL2 + Ubuntu 24.04</h1>
+          <p>Docker Desktop Kubernetes에서 Nginx Pod가 정상 실행 중입니다.</p>
+          <p>이 HTML은 Kubernetes <code>ConfigMap</code>에서 Pod에 주입되었습니다.</p>
+          <div class="ok">
+            Deployment → Pod → Service → port-forward 경로가 정상입니다.
+          </div>
+        </main>
+      </body>
+    </html>
+
+  secret-demo.html: |
+    <!doctype html>
+    <html lang="ko">
+      <body>
+        <h1>Secret은 웹 페이지에 노출하지 않습니다.</h1>
+      </body>
+    </html>
